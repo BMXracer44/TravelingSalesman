@@ -193,13 +193,7 @@ class TspApp:
             if not any(any(row) for row in duration_matrix):
                 raise Exception("Failed to build duration matrix. Check API key and network.")
 
-            # ### NEW DEBUGGING CODE ###
-            # This will print the raw data matrix to the results box.
-            self.queue.put(("log", "\n--- DURATION MATRIX (in seconds) ---"))
-            self.queue.put(("log", "This shows travel time from location 'i' to location 'j'"))
-            self.queue.put(("log", "e.g., Row 0, Column 1 is time from MKE (0) to Dells (1)"))
-            for i, row in enumerate(duration_matrix):
-                self.queue.put(("log", f"  Row {i}: {row}"))
+
             self.queue.put(("log", "--------------------------------------"))
             # ### END DEBUGGING CODE ###
             
